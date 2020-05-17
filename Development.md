@@ -17,5 +17,5 @@ git submodule update --init --recursive
 
 Run Grunt to build venus and place the build-files in the right folder
 ```
-grunt buildvenus
+npx grunt buildvenus
 ```
