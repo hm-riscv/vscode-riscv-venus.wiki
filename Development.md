@@ -19,3 +19,8 @@ Run Grunt to build venus and place the build-files in the right folder
 ```
 npx grunt buildvenus
 ```
+
+# Update submodule
+```
+git submodule update --remote --merge
+```
