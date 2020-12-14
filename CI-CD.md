@@ -8,5 +8,5 @@ Any commit on the master branch will trigger a GitHub Action an publish the vers
 * Problem: GitHub Action `Release extension` fails in stage `Vscode release plugin` with an error like `ERROR  Failed request: (401)`  
 * Reason: Publisher Token expired
 * Solution
-  * go to https://dev.azure.com/hm-riscv/ and follow this guide [here](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token) to get an access token
+  * Go to https://dev.azure.com/hm-riscv/ and follow this guide [here](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token) to get an access token. **Important hint:** Generate the token for `ALL ORGANIZATIONS`
   * update the `PUBLISHER_TOKEN`in [repository secrets](https://github.com/hm-riscv/vscode-riscv-venus/settings/secrets/actions) with the access token from step 1
