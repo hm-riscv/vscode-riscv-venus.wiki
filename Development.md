@@ -1,6 +1,6 @@
 # Initialize the repository
 
-Switch to develop branch
+Switch to the branch you want do develop on for example
 ```
 git checkout develop
 ```
@@ -19,12 +19,6 @@ Run Grunt to build venus and place the build-files in the right folder
 ```
 npx grunt buildvenus
 ```
-
-when developing, either:
-
-* change package.json main entry back to out/extension.js
-or
-* change the watch script in package.json to webpack --mode development
 
 # Update submodule
 ```
