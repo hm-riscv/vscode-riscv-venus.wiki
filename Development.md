@@ -9,8 +9,12 @@ As we see the extension is made up from 3 major parts:
 
 
 # Initialize the repository
+Clone the repository
+```
+git clone https://github.com/hm-riscv/vscode-riscv-venus.git
+```
 
-Switch to the branch you want do develop on for example
+Switch to the branch you want to develop on for example.
 ```
 git checkout develop
 ```
@@ -20,17 +24,28 @@ Install dependencies
 npm install
 ```
 
-Initialize submodules. You may have to run the command 2 times. Once to init the venus submodule, another time to init the venusbackend. Usually `--recursive` should do the trick.
+Initialize submodules. You may have to run the command 2 times. Once to init the venus submodule, another time to init the venusbackend. Usually `--recursive` should do the trick. This clones both [Venus](https://github.com/hm-riscv/venus) and [Venus Backend](https://github.com/hm-riscv/venusbackend) repositories and puts them in the appropiate folders.
 ```
 git submodule update --init --recursive
 ```
 
-Run Grunt to build venus and place the build-files in the right folder
+Run Grunt to build venus and place the build-files in the right folder. This translates the Venus Simulator which is written in Kotlin to Javascript. This step is necessary everytime a change is made in Venus or Venusbackend.
 ```
 npx grunt buildvenus
 ```
 
 # Packaging
+There are two packages we need to build. The first is the Venus Simulator, which consists of Venus and Venusbackend. To build the Venus Simulator run the command.
+```
+npx grunt buildvenus
+```
+This uses the Gruntfile.js in the root directory which runs gradlew in the Venus directory. The Venus and Venusbackend Kotlin files are build according to the build.gradle in the Venus root directory. As a last step grunt copies the venus.js from the build folder to the root folder. This venus.js file contains all logic of the Venus Simulator. From this directory the Venus Simulator is then imported by the VSCode extension.
+
+The VSCode extension also needs to be built. For this we use [webpack](https://code.visualstudio.com/api/working-with-extensions/bundling-extension#using-webpack). This bundles the whole extension, including the Venus Simulator and puts creates /dist/extension.js. A link to this file is given in the package.json main entry. You can start this build process manually with:
+```
+npm run webpack
+```
+Note however that this is done automatically when starting to debug the extension and also when the extension is bundled with vsce. So normally this is not needed to do manually.
 
 
 # Update submodule
@@ -41,7 +56,8 @@ git pull --recurse-submodules
 # pull all changes for the submodules
 git submodule update --remote
 ```
-# pull 
+You can also pull the changes for the repositories individually.
+
 
 
 
