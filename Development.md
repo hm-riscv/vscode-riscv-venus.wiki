@@ -41,7 +41,7 @@ npx grunt buildvenus
 ```
 This uses the Gruntfile.js in the root directory which runs gradlew in the Venus directory. The Venus and Venusbackend Kotlin files are build according to the build.gradle in the Venus root directory. As a last step grunt copies the venus.js from the build folder to the root folder. This venus.js file contains all logic of the Venus Simulator. From this directory the Venus Simulator is then imported by the VSCode extension.
 
-The VSCode extension also needs to be built. For this we use [webpack](https://code.visualstudio.com/api/working-with-extensions/bundling-extension#using-webpack). This bundles the whole extension, including the Venus Simulator and puts creates /dist/extension.js. A link to this file is given in the package.json main entry. You can start this build process manually with:
+The VSCode extension also needs to be built. For this we use [webpack](https://code.visualstudio.com/api/working-with-extensions/bundling-extension#using-webpack). This bundles the whole extension including the Venus Simulator to /dist/extension.js. A link to this file is given in the package.json main entry. You can start this build process manually with:
 ```
 npm run webpack
 ```
