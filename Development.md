@@ -60,9 +60,9 @@ npx webpack --watch --devtool nosources-source-map --mode development
 
 To create the final extension file you can simply run vsce. Normally you don't need to do this manually, see [CI-CD](https://github.com/hm-riscv/vscode-riscv-venus/wiki/CI-CD)
 ```
-vsce package
-// or
 npm run package
+// or
+vsce package
 ```
 
 
