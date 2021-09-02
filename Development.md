@@ -45,7 +45,7 @@ In the following the packaging architecture "stack" is outlined:
 * **launch.json:** Holds debug configurations. Uses tasks.json
 * **tasks.json:** Exposes commands as tasks to the launch.json and vscode. We use commands declared in package.json
 * **package.json:** Holds metadata for the extension. Declares entry points. Also declares commands under "scripts" which can be used by tasks.json. Also some scripts are automatically used like "vscode:prepublish". Those scripts can also be run from the console with "npm run" for example "npm run watch". One advantage is that scripts run this way have full access to the local node_modules folder. webpack for example doesn't have to be installed globally this way. Note that the purpose of this declaration is to expose and combine commands for vscode. The declaration just wraps "real" commands like grunt and webpack commands. 
-* **Gruntfile.js:** Grunt config file. Opens the Venus Simulator directory and launsches the gradle wrapper to compile the Venus Simulator to Javascript. 
+* **Gruntfile.js:** Grunt config file. Opens the Venus Simulator directory and launches the gradle wrapper to compile the Venus Simulator to Javascript. 
 * **webpack.config.js:** The webpack configuration which compiles, packs, and minifies the whole extension into a single Javascript file /dist/extension.js. This entry point is also declared in package.json
 
 Theoretically you can also build the extension with low level commands yourself. Even the watch tasks can be invoked manually. Just look at the package.json for the commands that are used. For example:
