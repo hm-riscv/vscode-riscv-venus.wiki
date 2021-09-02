@@ -29,25 +29,33 @@ Initialize submodules. You may have to run the command 2 times. Once to init the
 git submodule update --init --recursive
 ```
 
-Run Grunt to build venus and place the build-files in the right folder. This translates the Venus Simulator which is written in Kotlin to Javascript. This step is necessary everytime a change is made in Venus or Venusbackend.
+We also recommend installing the "ESLint" and "typescipt problem matcher" extensions. A popup should let you install those extensions when you first launch the extension workspace. Otherwise you can always go to the extension marketplace and filter by recommended to see those two extensions.
+
+# Debugging and Packaging
+To start debugging the extension you can simply run the "Extension with Rebuild" Debug launch configuration. 
+
+In the background two packages are built. The first is the Venus Simulator, which consists of Venus and Venusbackend. Both are written in Kotlin and need to be translated to Javascript.
+The second package is the extension itself, which is written in Typescript. The extension also needs to be translated to Javascript.
+
+There are also two more debug launch configuration "Tests" and "Extension no Rebuild". All launch configurations can be viewed and modified under .vscode/launch.json. 
+
+Building all packages from scratch can take some time. That's why there are two tasks provided which can rebuild the extensions automatically in the background. Those tasks are "watch" and "watchVenus". The tasks can be started with "ctrl+shift+p -> run tasks". The tasks can also be run automatically when opening the folder by changing the setting "runOn" in tasks.json. With this setup you can debug the extension with configuration "Extension no Rebuild"
+
+In the following the packaging architecture "stack" is outlined:
+* launch.json: Holds debug configurations. Uses tasks.json
+* tasks.json: Exposes commands as tasks to the launch.json and vscode. We use commands declared in package.json
+* package.json: Holds metadata for the extension. Declares entry points. Also declares commands under "scripts" which can be used by tasks.json. Also some scripts are automatically used like "vscode:prepublish". Those scripts can also be run from the console with "npm run" for example "npm run watch". One advantage is that scripts run this way have full access to the local node_modules folder. webpack for example doesn't have to be installed globally this way. Note that the purpose of this declaration is to expose and combine commands for vscode. The declaration just wraps "real" commands like grunt and webpack commands. 
+* Gruntfile.js: Opens the Venus Simulator directory and launsches the gradle wrapper to compile the Venus Simulator to Javascript.
+* webpack.config.js: Compiles, Packs, and minifies the whole extension into a single Javascript file /dist/extension.js. This entry point is also declared in package.json
+
+Theoretically you can also build the extension with low level commands yourself for example:
 ```
+// npx let's you use local node_modules, similar to declaring scripts in package.json. When u installed grunt and webpack globally u don't need to use
+// Executes the grunt file to build the Venus Simulator
 npx grunt buildvenus
+// Bundle the extension with webpack
+npx webpack --mode development
 ```
-
-# Packaging
-There are two packages we need to build. The first is the Venus Simulator, which consists of Venus and Venusbackend. To build the Venus Simulator run the command.
-```
-npx grunt buildvenus
-```
-This uses the Gruntfile.js in the root directory which runs gradlew in the Venus directory. The Venus and Venusbackend Kotlin files are build according to the build.gradle in the Venus root directory. As a last step grunt copies the venus.js from the build folder to the root folder. This venus.js file contains all logic of the Venus Simulator. From this directory the Venus Simulator is then imported by the VSCode extension.
-
-The VSCode extension also needs to be built. For this we use [webpack](https://code.visualstudio.com/api/working-with-extensions/bundling-extension#using-webpack). This bundles the whole extension including the Venus Simulator to /dist/extension.js. A link to this file is given in the package.json main entry. You can start this build process manually with:
-```
-npm run webpack
-```
-Note however that this is done automatically when starting to debug the extension and also when the extension is bundled with vsce. So normally this is not needed to do manually.
-
-
 # Update submodule
 ```
 # pull all changes in the repo including changes in the submodules
