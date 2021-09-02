@@ -34,8 +34,8 @@ We also recommend installing the "ESLint" and "typescipt problem matcher" extens
 # Debugging and Packaging
 To start debugging the extension you can simply run the "Extension with Rebuild" Debug launch configuration. 
 
-In the background two packages are built. The first is the Venus Simulator, which consists of Venus and Venusbackend. Both are written in Kotlin and need to be translated to Javascript.
-The second package is the extension itself, which is written in Typescript. The extension also needs to be translated to Javascript.
+In the background two packages are built. The first is the Venus Simulator, which consists of Venus and Venusbackend. Both are written in Kotlin and need to be translated to Javascript. 
+The second package is the extension itself, which is written in Typescript. Building this extension needs/uses the Venus Simulator Javascript file build before. The extension build process takes the Venus Simulator and itself and wraps it into a single file. 
 
 There are also two more debug launch configuration "Tests" and "Extension no Rebuild". All launch configurations can be viewed and modified under .vscode/launch.json. 
 
@@ -48,7 +48,7 @@ In the following the packaging architecture "stack" is outlined:
 * **Gruntfile.js:** Grunt config file. Opens the Venus Simulator directory and launsches the gradle wrapper to compile the Venus Simulator to Javascript. 
 * **webpack.config.js:** The webpack configuration which compiles, packs, and minifies the whole extension into a single Javascript file /dist/extension.js. This entry point is also declared in package.json
 
-Theoretically you can also build the extension with low level commands yourself for example:
+Theoretically you can also build the extension with low level commands yourself. Even the watch tasks can be invoked manually. Just look at the package.json for the commands that are used. For example:
 ```
 // npx let's you use local node_modules, similar to declaring scripts in package.json. 
 // When u installed grunt and webpack globally u don't need to use npx.
@@ -56,6 +56,8 @@ Theoretically you can also build the extension with low level commands yourself 
 npx grunt buildvenus
 // Bundle the extension with webpack
 npx webpack --mode development
+// Use the same command that is also used by tasks.json to build the extension continually
+npx webpack --watch --devtool nosources-source-map --mode development
 ```
 # Update submodule
 ```
