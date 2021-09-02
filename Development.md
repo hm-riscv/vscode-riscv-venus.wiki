@@ -50,7 +50,8 @@ In the following the packaging architecture "stack" is outlined:
 
 Theoretically you can also build the extension with low level commands yourself for example:
 ```
-// npx let's you use local node_modules, similar to declaring scripts in package.json. When u installed grunt and webpack globally u don't need to use
+// npx let's you use local node_modules, similar to declaring scripts in package.json. 
+// When u installed grunt and webpack globally u don't need to use npx.
 // Executes the grunt file to build the Venus Simulator
 npx grunt buildvenus
 // Bundle the extension with webpack
