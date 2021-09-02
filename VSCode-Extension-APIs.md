@@ -24,3 +24,5 @@ We use tasks to expose our automated build files. See [Development Wiki](https:/
 # [VSCode Test API](https://code.visualstudio.com/api/working-with-extensions/testing-extension)
 We implemented the test suite but dont use tests yet.
 
+[Pseudoterminal API](https://code.visualstudio.com/api/references/vscode-api#Pseudoterminal)
+This API is used to create our venusTerminal.ts.
