@@ -6,8 +6,6 @@ As we see the extension is made up from 3 major parts:
 * [Venus](https://github.com/hm-riscv/venus): Contains the "Frontend" code of the Venus Simulator. Written in Kotlin. Note that the default branch is js, as this branch exposes most functionality to Javascript. Contains the backend as a submodule
 * [Venus Backend](https://github.com/hm-riscv/venusbackend): Contains the backend of the Venus Simulator. Written in Kotlin. Unlike Venus contains no language specific/kotlinjs code.
 
-
-
 # Initialize the repository
 Clone the repository
 ```
@@ -59,6 +57,15 @@ npx webpack --mode development
 // Use the same command that is also used by tasks.json to build the extension continually
 npx webpack --watch --devtool nosources-source-map --mode development
 ```
+
+To create the final extension file you can simply run vsce. Normally you don't need to do this manually, see [CI-CD](https://github.com/hm-riscv/vscode-riscv-venus/wiki/CI-CD)
+```
+vsce package
+// or
+npm run package
+```
+
+
 # Update submodule
 ```
 # pull all changes in the repo including changes in the submodules
