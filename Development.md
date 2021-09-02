@@ -29,7 +29,7 @@ Initialize submodules. You may have to run the command 2 times. Once to init the
 git submodule update --init --recursive
 ```
 
-We also recommend installing the "ESLint" and "typescipt problem matcher" extensions. A popup should let you install those extensions when you first launch the extension workspace. Otherwise you can always go to the extension marketplace and filter by recommended to see those two extensions.
+We also recommend installing the "ESLint" and "typescipt problem matcher" and "riscv highlighting" extensions. A popup should let you install those extensions when you first launch the extension workspace. Otherwise you can always go to the extension marketplace and filter by recommended to see those two extensions.
 
 # Debugging and Packaging
 To start debugging the extension you can simply run the "Extension with Rebuild" Debug launch configuration. 
