@@ -6,6 +6,14 @@ As we see the extension is made up from 3 major parts:
 * [Venus](https://github.com/hm-riscv/venus): Contains the "Frontend" code of the Venus Simulator. Written in Kotlin. Note that the default branch is js, as this branch exposes most functionality to Javascript. Contains the backend as a submodule
 * [Venus Backend](https://github.com/hm-riscv/venusbackend): Contains the backend of the Venus Simulator. Written in Kotlin. Unlike Venus contains no language specific/kotlinjs code.
 
+# Prerequisites
+* Git 
+* VSCode
+* [NodeJS (includes npm)](https://nodejs.org/en/)
+* JDK ([Version 8](https://www.oracle.com/java/technologies/downloads/#java8) is recommended and tested, also default for kotlin compiler). Newer versions don't work because of incompatibility with old gradle/kotlin version in backend.  
+* [Kotlin Compiler](https://kotlinlang.org/docs/command-line.html)
+
+The Installation of most prerequisites above differs drastically betwenn OS. The way you install the prerequisites shouldn't matter.  
 # Initialize the repository
 Clone the repository
 ```
