@@ -13,7 +13,7 @@ As we see the extension is made up from 3 major parts:
 * JDK ([Version 8](https://www.oracle.com/java/technologies/downloads/#java8) is recommended and tested, also default for kotlin compiler). Newer versions don't work because of incompatibility with old gradle/kotlin version in backend.  
 * [Kotlin Compiler](https://kotlinlang.org/docs/command-line.html)
 
-The Installation of most prerequisites above differs drastically betwenn OS. The way you install the prerequisites shouldn't matter.  
+The Installation of most prerequisites above differs drastically between OS. The way you install the prerequisites shouldn't matter.  
 # Initialize the repository
 Clone the repository
 ```
